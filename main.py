@@ -1,4 +1,4 @@
-
+'''
 lst = ['ingredient_name', 'quantity', 'measure']
 cook_book = {}
 
@@ -19,7 +19,7 @@ with open("recipes.txt", encoding='utf-8') as file:
         if not file.readline():
             break
 
-# print(cook_book)
+print(cook_book)
 
 
 def get_shop_list_by_dishes(dishes, person_count):
@@ -39,4 +39,23 @@ def get_shop_list_by_dishes(dishes, person_count):
     return dict(sorted(products.items()))
 
 
-# print(get_shop_list_by_dishes(['Запеченный картофель', 'Омлет'], 2))
+print(get_shop_list_by_dishes(['Запеченный картофель', 'Омлет'], 2))'''
+import os
+
+
+txt_files = [f for f in os.listdir('txt_files') if f.endswith('.txt')]
+data = []
+for file in txt_files:
+    with open(os.path.join('txt_files', file), encoding='utf-8') as f:
+        text = f.read()
+        lines = text.splitlines()
+        data.append({
+            'filename': file,
+            'length': len(lines),
+            'content': text})
+sorted_data = sorted(data, key=lambda x: x['length'])
+with open('final.txt', 'w', encoding='utf-8') as out:
+    for file in sorted_data:
+        out.write(f"{file['filename']}\n")
+        out.write(f"{file['length']}\n")
+        out.write(f"{file['content']}\n")
